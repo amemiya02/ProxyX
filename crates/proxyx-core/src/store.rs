@@ -103,10 +103,24 @@ impl Store {
 
     fn release(&self, s: &Session) {
         let n = s.held() as u64;
-        // Saturating: a concurrent update may race with removal.
-        let _ = self
-            .body_bytes
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| Some(v.saturating_sub(n)));
+        self.give_back(n);
+    }
+
+    /// Subtract from the byte count without going below zero: a concurrent
+    /// update may race with removal.
+    fn give_back(&self, n: u64) {
+        let mut cur = self.body_bytes.load(Ordering::Relaxed);
+        loop {
+            match self.body_bytes.compare_exchange_weak(
+                cur,
+                cur.saturating_sub(n),
+                Ordering::Relaxed,
+                Ordering::Relaxed,
+            ) {
+                Ok(_) => return,
+                Err(now) => cur = now,
+            }
+        }
     }
 
     /// Mutate a session and publish its new summary.
@@ -122,9 +136,7 @@ impl Store {
                 self.body_bytes.fetch_add((after - before) as u64, Ordering::Relaxed);
             } else {
                 let n = (before - after) as u64;
-                let _ = self.body_bytes.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
-                    Some(v.saturating_sub(n))
-                });
+                self.give_back(n);
             }
             entry.summary.clone()
         };
