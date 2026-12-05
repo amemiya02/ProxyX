@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProxyX certificate</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f6f7f9; color: #14161a; }
+  main { width: 100%; max-width: 460px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+  p { margin: 0 0 20px; color: #5b6270; }
+  a.button { display: block; text-align: center; padding: 14px 20px; border-radius: 12px; background: #2f6bff; color: #fff;
+    font-weight: 600; text-decoration: none; }
+  ol { padding-left: 20px; margin: 24px 0 0; color: #5b6270; }
+  li { margin-bottom: 8px; }
+  b { color: #14161a; font-weight: 600; }
+  html[lang="en"] main > [lang="zh-CN"], html[lang="zh-CN"] main > [lang="en"] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0e1014; color: #eceef2; }
+    p, ol { color: #9aa2b1; }
+    b { color: #eceef2; }
+  }
+</style>
+<main>
+  <div lang="en">
+    <h1>You are connected to ProxyX</h1>
+    <p>To inspect HTTPS traffic from this device, install the ProxyX root certificate and mark it as trusted.</p>
+    <a class="button" href="/cert">Download certificate</a>
+    <ol>
+      <li><b>iOS:</b> open the downloaded profile in Settings, install it, then turn it on under General › About › Certificate Trust Settings.</li>
+      <li><b>Android:</b> Settings › Security › Encryption &amp; credentials › Install a certificate › CA certificate.</li>
+      <li><b>macOS / Windows:</b> open the file and choose to always trust it, or use the Certificate panel in ProxyX.</li>
+    </ol>
+  </div>
+  <div lang="zh-CN">
+    <h1>已连接到 ProxyX</h1>
+    <p>要查看这台设备的 HTTPS 流量，请安装 ProxyX 根证书并将其设为受信任。</p>
+    <a class="button" href="/cert">下载证书</a>
+    <ol>
+      <li><b>iOS：</b>在“设置”中打开已下载的描述文件并安装，然后到“通用 › 关于本机 › 证书信任设置”中开启信任。</li>
+      <li><b>Android：</b>设置 › 安全 › 加密与凭据 › 安装证书 › CA 证书。</li>
+      <li><b>macOS / Windows：</b>打开文件并选择始终信任，或使用 ProxyX 设置中的证书面板。</li>
+    </ol>
+  </div>
+</main>
+<script>
+  // Show the page in Chinese on Chinese-language devices, in English otherwise.
+  document.documentElement.lang = /^zh\b/i.test(navigator.language || "") ? "zh-CN" : "en";
+</script>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232a3d"/>
+      <stop offset="1" stop-color="#0d0f16"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8191ff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#8191ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="through" x1="300" y1="300" x2="724" y2="724" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b3bcff"/>
+      <stop offset="1" stop-color="#6474ff"/>
+    </linearGradient>
+    <linearGradient id="tapped" x1="724" y1="300" x2="300" y2="724" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7ae9b4"/>
+      <stop offset="1" stop-color="#2fb878"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS icon grid: an 824 px tile centred on a 1024 px canvas. -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#glow)"/>
+  <rect x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <!-- One stream passes straight through; the other is opened where they meet. -->
+  <g fill="none" stroke-linecap="round" stroke-width="92">
+    <path d="M724 300 592 432M432 592 300 724" stroke="url(#tapped)"/>
+    <path d="M300 300 724 724" stroke="url(#through)"/>
+  </g>
+</svg>

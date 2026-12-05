@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ProxyX",
+  "version": "0.1.0",
+  "identifier": "dev.proxyx.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ProxyX",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 920,
+        "minHeight": 560,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 16,
+          "y": 19
+        }
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "ProxyX",
+    "copyright": "Copyright © 2026 ProxyX contributors",
+    "shortDescription": "HTTP/HTTPS debugging proxy",
+    "longDescription": "A fast, open-source HTTP/HTTPS debugging proxy with HTTPS decryption, rules, replay and HAR export.",
+    "homepage": "https://github.com/amemiya02/ProxyX",
+    "license": "MIT",
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "nsis": {
+        "languages": [
+          "English",
+          "SimpChinese"
+        ],
+        "displayLanguageSelector": true,
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ1RDAxODNFNUUwMDJDMjAKUldRZ0xBQmVQaGpRMVJrODhjRm0zYm40QVMwL1R6c1lHREJkZlhMYlEya2dkNFB0QXhuaDdVVmIK",
+      "endpoints": [
+        "https://github.com/amemiya02/ProxyX/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}
